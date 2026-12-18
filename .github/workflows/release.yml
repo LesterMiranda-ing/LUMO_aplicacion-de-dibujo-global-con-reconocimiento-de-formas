@@ -1,0 +1,50 @@
+name: Publicar versión
+
+# Se ejecuta al subir una etiqueta que empiece por "v" (por ejemplo v0.5.0).
+# Compila el instalador de Windows y lo publica como Release en GitHub.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write   # necesario para crear el Release con el GITHUB_TOKEN que GitHub da a cada ejecución
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Comprobar que la etiqueta coincide con la versión de package.json
+        shell: bash
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          if [ "v$VERSION" != "$GITHUB_REF_NAME" ]; then
+            echo "La etiqueta $GITHUB_REF_NAME no coincide con la versión de package.json (v$VERSION)."
+            echo "Cambia la versión en package.json, haz commit y crea la etiqueta de nuevo."
+            exit 1
+          fi
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+
+      - run: npm ci
+
+      - name: Pruebas
+        run: npm test
+
+      - name: Compilar el instalador de Windows
+        run: npm run dist -- --publish never
+
+      - name: Publicar el Release con el instalador
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "release/InkOverlay-Setup-${VERSION}.exe" \
+            --title "InkOverlay $GITHUB_REF_NAME" \
+            --generate-notes \
+            --latest

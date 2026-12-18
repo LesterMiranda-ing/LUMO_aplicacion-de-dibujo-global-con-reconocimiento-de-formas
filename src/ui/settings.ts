@@ -99,6 +99,12 @@ export async function mountSettings(root: HTMLElement, api?: Pick<UiApi, 'setSty
   lensRender.onchange = () => void save({ lensRender: lensRender.value as Settings['lensRender'] });
   field('Método de dibujo de la lupa (si se ve borrosa, prueba el otro)', lensRender);
 
+  // ----- actualizaciones -----
+  heading('Actualizaciones');
+  const upd = h('input', { type: 'checkbox', checked: current.checkUpdates });
+  upd.onchange = () => void save({ checkUpdates: upd.checked });
+  field('Avisar cuando haya una versión nueva (consulta GitHub, no envía datos tuyos)', upd);
+
   // ----- colores de la paleta -----
   heading('Colores de la paleta', 'Aparecen en la barra y en el menú de clic derecho.');
   const palBox = h('div', { class: 'ink-pal' });
@@ -161,7 +167,7 @@ export async function mountSettings(root: HTMLElement, api?: Pick<UiApi, 'setSty
     hotkey.value = current.toggleHotkey; snap.value = current.snapMode; hold.value = String(current.holdMs);
     holdOut.value = `${current.holdMs} ms`; sens.value = String(current.sensitivity); sensOut.value = current.sensitivity.toFixed(2);
     fade.checked = current.fadeInk; fadeMs.value = String(current.fadeMs); color.value = current.color; width.value = String(current.width);
-    drawAcross.checked = current.drawAcrossScreens; lensAcross.checked = current.lensAcrossScreens; lensPix.checked = current.lensPixelated; lensRender.value = current.lensRender;
+    drawAcross.checked = current.drawAcrossScreens; lensAcross.checked = current.lensAcrossScreens; lensPix.checked = current.lensPixelated; lensRender.value = current.lensRender; upd.checked = current.checkUpdates;
     renderPalette(); editors.forEach(r => r());
     syncEnabled();
   };

@@ -54,3 +54,15 @@ Cada monitor tiene su propia capa y su propia lupa. Si la lupa no abre en algún
 **Nitidez de la lupa**: el círculo se ajusta a píxeles físicos enteros y usa interpolación bilineal. En Ajustes hay "Lupa con píxeles nítidos" para bordes duros sin suavizado.
 
 **Método de dibujo de la lupa** (Ajustes): "Directo" (por defecto) amplía el video en una sola etapa; "Compuesto" lo dibuja en un canvas. Si la lupa se ve borrosa en algún tamaño, prueba el otro.
+
+## Publicar una versión nueva
+Cada versión se publica sola como *Release* con su instalador de Windows:
+1. Cambia `version` en `package.json` (por ejemplo `0.5.1`) y haz commit.
+2. Crea y sube la etiqueta con el mismo número:
+   ```bash
+   git tag v0.5.1
+   git push origin v0.5.1
+   ```
+3. GitHub compila el instalador en Windows y lo publica en la pestaña **Releases** (puede tardar unos minutos).
+
+La app consulta ese Release al arrancar (y cada 6 horas) y avisa cuando hay una versión más nueva que la instalada, con un enlace de descarga. También hay **Buscar actualizaciones** en el menú de la bandeja, y se puede desactivar en Ajustes. El instalador no está firmado digitalmente, así que Windows puede mostrar el aviso de SmartScreen ("Más información" → "Ejecutar de todas formas").

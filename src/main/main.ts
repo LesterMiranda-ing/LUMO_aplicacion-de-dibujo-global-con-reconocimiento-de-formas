@@ -7,6 +7,7 @@ import { captureSource, displayOf, sourceForWindow } from './screens';
 import { openSettingsWindow } from './settingsWindow';
 import { registerAll, registerToggle, syncDrawKeys, unregisterAll } from './hotkeys';
 import { createTray, refreshTray } from './tray';
+import { onUpdateChange, startUpdateChecks } from './updates';
 import { getSettings, setSettings } from './settings';
 
 if (!app.requestSingleInstanceLock()) {
@@ -15,10 +16,13 @@ if (!app.requestSingleInstanceLock()) {
   app.on('second-instance', () => setMode('draw'));
 
   app.whenReady().then(() => {
+    app.setAppUserModelId('com.inkoverlay.app');   // necesario para las notificaciones de Windows
     initOverlays();
     createTray();
     registerAll(getSettings().toggleHotkey);
     refreshTray();
+    onUpdateChange(refreshTray);
+    startUpdateChecks();
 
     onModeChange(() => { syncDrawKeys(); refreshTray(); });
 

@@ -127,7 +127,7 @@ export function validateSettings(input: Partial<Settings> | null | undefined, ba
   if (src.width !== undefined) {
     if (Number.isFinite(src.width)) s.width = clamp(num(src.width, base.width), 1, 40); else errors.push('width');
   }
-  for (const k of ['drawAcrossScreens', 'lensAcrossScreens', 'lensPixelated'] as const) {
+  for (const k of ['drawAcrossScreens', 'lensAcrossScreens', 'lensPixelated', 'checkUpdates'] as const) {
     if (src[k] !== undefined) { if (typeof src[k] === 'boolean') s[k] = src[k]!; else errors.push(k); }
   }
   if (src.lensRender !== undefined) {

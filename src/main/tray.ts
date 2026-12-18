@@ -3,6 +3,7 @@ import { drawStore, getMode, toggleMode } from './overlay';
 import { openSettingsWindow } from './settingsWindow';
 import { hotkeyLabel } from './hotkeys';
 import { copyDiagnostics } from './screens';
+import { checkForUpdates, openDownload, updateAvailable } from './updates';
 
 let tray: Tray | null = null;
 
@@ -28,9 +29,11 @@ export function refreshTray() {
   tray.setContextMenu(Menu.buildFromTemplate([
     { label: getMode() === 'draw' ? 'Desactivar dibujo' : 'Activar dibujo', click: toggleMode },
     { label: `InkOverlay v${app.getVersion()}`, enabled: false },
+    ...(updateAvailable() ? [{ label: `⬇ Nueva versión ${updateAvailable()!.version}: descargar`, click: () => openDownload() }] : []),
     { label: `Atajo: ${hotkeyLabel() || '…'}`, enabled: false },
     { label: 'Limpiar', click: () => drawStore.apply({ k: 'clear' }) },
     { label: 'Ajustes…', click: openSettingsWindow },
+    { label: 'Buscar actualizaciones', click: () => { void checkForUpdates(true); } },
     { label: 'Copiar diagnóstico de pantallas', click: () => { void copyDiagnostics(); } },
     { type: 'separator' },
     { label: 'Salir', click: () => app.quit() },

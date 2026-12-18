@@ -74,6 +74,7 @@ export type Settings = {
   drawAcrossScreens: boolean; // un trazo puede seguir dibujándose en las otras pantallas
   lensAcrossScreens: boolean; // la lupa se puede arrastrar de una pantalla a otra
   lensPixelated: boolean;     // lupa sin suavizado (píxeles duros) en vez de interpolación bilineal
+  checkUpdates: boolean;      // avisar cuando haya una versión nueva en GitHub
   lensRender: 'video' | 'canvas'; // cómo pinta la lupa: 'video' = ampliación directa (por defecto), 'canvas' = compuesta
 };
 export const DEFAULT_SETTINGS: Settings = {
@@ -82,5 +83,5 @@ export const DEFAULT_SETTINGS: Settings = {
   palette: [...DEFAULT_PALETTE],
   toolbarItems: [...TOOLBAR_ITEMS],
   radialItems: ['pen', 'highlighter', 'eraser', 'shapes', 'undo', 'redo', 'clear', 'capture', 'colors'],
-  drawAcrossScreens: true, lensAcrossScreens: true, lensPixelated: false, lensRender: 'video',
+  drawAcrossScreens: true, lensAcrossScreens: true, lensPixelated: false, lensRender: 'video', checkUpdates: true,
 };

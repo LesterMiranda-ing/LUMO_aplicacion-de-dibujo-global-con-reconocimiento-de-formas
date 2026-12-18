@@ -1,6 +1,6 @@
 {
   "name": "inkoverlay",
-  "version": "0.4.2",
+  "version": "0.5.0",
   "description": "Dibuja sobre cualquier parte de la pantalla con un atajo global y reconocimiento de formas",
   "main": "dist/main/main.js",
   "scripts": {
@@ -25,7 +25,11 @@
     },
     "files": [
       "dist/**/*",
-      "package.json"
+      "package.json",
+      "!**/uiohook-napi/prebuilds/darwin-*",
+      "!**/uiohook-napi/prebuilds/linux-*",
+      "!**/uiohook-napi/prebuilds/win32-arm64",
+      "!**/uiohook-napi/{libuiohook,src}/**"
     ],
     "extraResources": [
       {
@@ -51,9 +55,15 @@
     },
     "asarUnpack": [
       "node_modules/uiohook-napi/**/*"
-    ]
+    ],
+    "npmRebuild": false,
+    "artifactName": "InkOverlay-Setup-${version}.${ext}"
   },
   "dependencies": {
     "uiohook-napi": "^1.5.5"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/LesterMiranda-ing/LUMO_aplicacion-de-dibujo-global-con-reconocimiento-de-formas.git"
   }
 }
