@@ -1,0 +1,20 @@
+# dependencias y resultados de compilación
+node_modules/
+dist/
+release/
+*.tsbuildinfo
+
+# paquetes generados
+*.zip
+
+# secretos y entorno: nunca se guardan
+.env
+.env.*
+*.pem
+*.key
+
+# sistema / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
